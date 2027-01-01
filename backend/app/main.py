@@ -1,9 +1,26 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 
 from app.db import engine
+from app.embeddings import close as close_embeddings
+from app.embeddings import load_embedding_model
+from app.routes import settings_router
 
-app = FastAPI(title="RightR")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    load_embedding_model()
+    try:
+        yield
+    finally:
+        close_embeddings()
+
+
+app = FastAPI(title="RightR", lifespan=lifespan)
+app.include_router(settings_router)
 
 
 @app.get("/health")
