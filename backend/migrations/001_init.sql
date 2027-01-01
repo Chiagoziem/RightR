@@ -15,6 +15,7 @@ CREATE TABLE chapters (
     chapter_index INTEGER NOT NULL,
     title TEXT,
     raw_text TEXT,
+    raw_draft TEXT,
     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'approved')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
