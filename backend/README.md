@@ -24,3 +24,14 @@
    ```bash
    curl http://localhost:8000/health
    ```
+
+## Flutter workspace
+
+From `flutter_app/`:
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+The UI defaults to `http://127.0.0.1:8000`. Use **Ingest Novel** to choose a site adapter and a novel URL/title. `GET /novels`, `GET /novels/{id}/chapters`, and `GET /novels/{id}/style-rules` feed the workspace selectors.

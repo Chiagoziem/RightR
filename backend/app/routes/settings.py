@@ -3,6 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, HttpUrl
 
+from app.config import settings
 from app.llm.runtime_settings import (
     RuntimeProviderSettings,
     load_runtime_provider_settings,
@@ -18,6 +19,7 @@ class ProviderSettingsResponse(BaseModel):
     ollama_model: str
     ollama_base_url: str
     source: Literal["database", "config"]
+    has_gemini_key: bool
 
 
 class ProviderSettingsPatch(BaseModel):
@@ -34,6 +36,7 @@ def _to_response(runtime: RuntimeProviderSettings) -> ProviderSettingsResponse:
         ollama_model=runtime.ollama_model,
         ollama_base_url=runtime.ollama_base_url,
         source=runtime.source,
+        has_gemini_key=bool(settings.gemini_api_key),
     )
 
 

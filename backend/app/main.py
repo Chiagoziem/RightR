@@ -2,12 +2,19 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.db import engine
 from app.embeddings import close as close_embeddings
 from app.embeddings import load_embedding_model
-from app.routes import chapters_router, ingest_router, scenes_router, settings_router
+from app.routes import (
+    chapters_router,
+    ingest_router,
+    library_router,
+    scenes_router,
+    settings_router,
+)
 
 
 @asynccontextmanager
@@ -20,10 +27,18 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="RightR", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(settings_router)
 app.include_router(ingest_router)
 app.include_router(scenes_router)
 app.include_router(chapters_router)
+app.include_router(library_router)
 
 
 @app.get("/health")
