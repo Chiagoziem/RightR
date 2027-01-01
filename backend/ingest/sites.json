@@ -1,0 +1,13 @@
+{
+  "sites": [
+    {
+      "adapter_key": "example_site",
+      "label": "Example HTML novel site",
+      "selectors": {
+        "chapter_list": "ul.chapter-list a, ol.chapter-list a, .chapter-list a",
+        "chapter_content": "#chapter-content, .chapter-content, article.chapter",
+        "chapter_title": "h1.chapter-title, h1, .chapter-title"
+      }
+    }
+  ]
+}
